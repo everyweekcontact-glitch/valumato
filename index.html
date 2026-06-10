@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valumato Company — Services for People & Organizations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="valumato-logo.png">
+  <style>
+    :root{
+      --accent:#D8FF1A;
+      --accent-700:#A6D40E;
+      --ink:#171A1F;
+      --text:#2A2F38;
+      --muted:#5B6676;
+      --paper:#FFFFFF;
+      --panel:#F7F8FA;
+      --line:#E6E8ED;
+      --ring:rgba(216,255,26,.35);
+      --radius:16px;
+      --shadow:0 10px 26px rgba(0,0,0,.06);
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial; background:var(--paper); color:var(--text); overflow-x:hidden}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    section,header,footer{overflow-x:clip}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:40; background:#fff; border-bottom:1px solid var(--line); backdrop-filter:saturate(120%) blur(8px)}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:76px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand img{width:38px; height:38px}
+    .brand .name{font-weight:800; font-size:1.25rem; letter-spacing:.2px; color:var(--ink)}
+    .menu{display:flex; gap:22px; font-weight:600; color:#3A4351}
+    .menu a:hover{color:var(--ink)}
+    .cta{display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:#000; padding:12px 18px; border-radius:12px; font-weight:800; box-shadow:0 8px 18px rgba(167,220,20,.35); transition:transform .18s ease, background .18s ease, box-shadow .18s ease}
+    .cta:hover{transform:translateY(-1px); background:var(--accent-700); box-shadow:0 12px 26px rgba(167,220,20,.40)}
+    .lang{display:flex; align-items:center; gap:8px}
+    .lang select{border:1px solid var(--line); border-radius:999px; padding:8px 12px; background:#fff; font-weight:700}
+
+    /* Hero */
+    .hero{position:relative; isolation:isolate;
+      background:
+        linear-gradient(0deg, rgba(216,255,26,.28) 0%, rgba(255,255,255,.48) 60%),
+        url('valumato-hero.jpg') center/cover no-repeat;
+      background-blend-mode:lighten;
+    }
+    .hero .container{display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:30px; padding:90px 20px}
+    .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:6px 10px; border-radius:999px; background:#fff; border:1px solid var(--line); color:#4A5565; font-size:.85rem}
+    h1{font-size:clamp(2rem, 3.6vw, 3.1rem); line-height:1.06; margin:.4rem 0 1rem; letter-spacing:-.02em; color:var(--ink)}
+    .lead{font-size:1.08rem; color:#4A5565; max-width:62ch}
+    .hero-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{padding:70px 0}
+    .kicker{color:#2A2F38; font-weight:900; letter-spacing:.08em; text-transform:uppercase; font-size:.82rem}
+    .section-title{font-size:1.9rem; margin:0 0 12px; color:var(--ink)}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; transition:transform .16s ease, box-shadow .16s ease}
+    .card:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+    .card h3{margin:8px 0 6px; font-size:1.12rem}
+    .card p{margin:0; color:#556071}
+    details{margin-top:10px}
+    details > summary{cursor:pointer; font-weight:700; list-style:none; color:#2f3642}
+    details > summary::-webkit-details-marker{display:none}
+
+    /* Clients band */
+    .band{background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px}
+    .band .row{display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    .pill{background:#F4FFD0; border:1px solid #E1F5A4; color:#1E2812; padding:8px 12px; border-radius:999px; font-weight:700}
+
+    /* Gallery carousel */
+    #gallery .carousel{position:relative; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; width:min(100%, 900px); margin:16px auto 0; background:#0b1220}
+    .carousel .track{display:flex; transition:transform .4s ease; will-change:transform}
+    .carousel .slide{min-width:100%}
+    .carousel .slide figure{margin:0; aspect-ratio:16/9; height:auto; display:flex; align-items:center; justify-content:center}
+    .carousel .slide img{width:100%; height:100%; object-fit:cover; object-position:center; display:block}
+    .carousel button.cprev,
+    .carousel button.cnext{position:absolute; top:50%; transform:translateY(-50%); background:#fff; border:1px solid var(--line); border-radius:999px; width:38px; height:38px; display:grid; place-items:center; box-shadow:var(--shadow); cursor:pointer}
+    .carousel button.cprev{left:10px}
+    .carousel button.cnext{right:10px}
+    .carousel .dots{display:flex; gap:8px; justify-content:center; padding:12px}
+    .carousel .dots button{width:8px; height:8px; border-radius:999px; border:1px solid #2f3642; background:transparent; cursor:pointer}
+    .carousel .dots button.active{background:#2f3642}
+
+    /* Contact */
+    .contact{background:
+        linear-gradient(0deg, rgba(255,255,255,.78), rgba(255,255,255,.78)),
+        url('valumato-section.jpg') center/cover no-repeat;
+    }
+    form{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:var(--shadow)}
+    label{display:block; font-weight:700; margin:10px 0 6px}
+    input, textarea{width:100%; background:#fff; border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:12px 12px; outline:none}
+    input:focus, textarea:focus{border-color:var(--accent-700); box-shadow:0 0 0 4px var(--ring)}
+    textarea{min-height:140px; resize:vertical}
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .form-actions{display:flex; align-items:center; gap:12px; margin-top:14px}
+    .muted{color:var(--muted)}
+
+    footer{padding:50px 0 30px; border-top:1px solid var(--line)}
+    .foot{display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .container{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .foot{grid-template-columns:1fr}
+      .menu{display:none}
+      .form-row{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .grid-3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="valumato-logo.png" alt="Valumato logo" />
+        <div class="name">Valumato Company</div>
+      </div>
+      <nav class="menu" aria-label="Main navigation">
+        <a href="#overview" data-i18n="nav_overview">Overview</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#approach" data-i18n="nav_approach">Approach</a>
+        <a href="#clients" data-i18n="nav_clients">Clients</a>
+        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      </nav>
+      <div class="lang">
+        <select id="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+        <a class="cta" href="#contact" data-i18n="nav_contact">Contact us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="overview">
+    <div class="container">
+      <div>
+        <span class="eyebrow" data-i18n="hero_eyebrow">For people & organizations</span>
+        <h1 data-i18n="hero_title">Services that move work and lives forward</h1>
+        <p class="cta" data-i18n="hero_lead">Valumato Company partners with individuals and teams to solve practical needs with clarity and care. We keep things simple, reliable and measurable so you can focus on what matters. Expect clear communication, fast feedback, and results you can act on the same week.</p>
+        <details>
+          <summary data-i18n="hero_diff_q">What makes Valumato Company different?</summary>
+          <div class="muted" data-i18n="hero_diff_a">We focus on essentials — small pilots, crisp check-ins, and artifacts that last: short docs people read, workflows people follow, and outcomes you can measure.</div>
+        </details>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+          <a class="cta" href="#contact" data-i18n="cta_start">Start a conversation</a>
+          <a class="cta" href="#gallery" style="background:transparent; border:1px solid var(--accent); color:#111" data-i18n="cta_examples">See examples</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <strong style="display:block; margin-bottom:6px; color:#111" data-i18n="hero_highlights">Highlights</strong>
+        <div style="display:grid; gap:10px">
+          <div class="muted" data-i18n="hero_h1">Flexible engagement — from one‑off requests to ongoing support.</div>
+          <div class="muted" data-i18n="hero_h2">Confidential, respectful and human‑centered at every step.</div>
+          <div class="muted" data-i18n="hero_h3">Clear communication and outcomes you can act on.</div>
+          <div class="muted" data-i18n="hero_h4">Designed for both private clients and companies.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Services (added) -->
+  <section id="services">
+    <div class="container">
+      <div style="margin-bottom:20px">
+        <div class="kicker" data-i18n="svc_kicker">Services</div>
+        <h2 class="section-title" data-i18n="svc_title">Practical help you can use right away</h2>
+        <p class="muted" data-i18n="svc_intro">We focus on general commercial support: selling, sourcing and connecting partners so your operation keeps moving.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3 data-i18n="svc_sales_t">Sales</h3>
+          <p data-i18n="svc_sales_d">Lead generation, outreach and follow‑ups to grow your pipeline and close deals.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="svc_clients_t">Client sourcing</h3>
+          <p data-i18n="svc_clients_d">Identify and qualify potential buyers, schedule intro calls, and maintain a simple CRM log.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="svc_suppliers_t">Supplier sourcing</h3>
+          <p data-i18n="svc_suppliers_d">Find and compare providers, request quotes, and coordinate samples or pilots.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="svc_research_t">Market research</h3>
+          <p data-i18n="svc_research_d">Lightweight research to size demand, map competitors and surface quick wins.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="svc_ops_t">Operations support</h3>
+          <p data-i18n="svc_ops_d">Simple docs, checklists and workflows to keep your team aligned and on time.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="svc_cs_t">Customer service</h3>
+          <p data-i18n="svc_cs_d">Email and chat triage with clear SLAs and friendly, professional communication.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach">
+    <div class="container">
+      <div style="margin-bottom:20px">
+        <div class="kicker" data-i18n="app_kicker">Approach</div>
+        <h2 class="section-title" data-i18n="app_title">Structured, discreet, dependable</h2>
+        <p class="muted" data-i18n="app_intro">Our way of working is straightforward and outcome‑oriented. No jargon, no long checklists — just what you need, when you need it.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3 data-i18n="app_c_t">Clarity</h3>
+          <p data-i18n="app_c_d">We define goals and constraints together, then align expectations upfront.</p>
+          <details class="muted"><summary data-i18n="app_c_q">How this helps</summary><div data-i18n="app_c_a">Shared success metrics and decision criteria reduce back‑and‑forth and keep momentum.</div></details>
+        </article>
+        <article class="card">
+          <h3 data-i18n="app_e_t">Execution</h3>
+          <p data-i18n="app_e_d">We deliver with care and attention to detail, keeping you informed as we go.</p>
+          <details class="muted"><summary data-i18n="app_e_q">How we work</summary><div data-i18n="app_e_a">Short feedback loops, weekly updates, and direct access to the person doing the work.</div></details>
+        </article>
+        <article class="card">
+          <h3 data-i18n="app_s_t">Support</h3>
+          <p data-i18n="app_s_d">We remain available for questions, fine‑tuning and follow‑ups as needed.</p>
+          <details class="muted"><summary data-i18n="app_s_q">What to expect</summary><div data-i18n="app_s_a">After delivery, we stick around for tweaks and learnings so improvements stick.</div></details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients band -->
+  <section id="clients">
+    <div class="container">
+      <div class="band">
+        <div class="row">
+          <div>
+            <h3 style="margin:0" data-i18n="clients_title">Who we work with</h3>
+            <p class="muted" style="margin:.4rem 0 0" data-i18n="clients_body">Private clients, small businesses and teams seeking a reliable partner. We adapt to your context and scale with your needs.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <span class="pill" data-i18n="pill_individuals">Individuals</span>
+            <span class="pill" data-i18n="pill_startups">Startups</span>
+            <span class="pill" data-i18n="pill_smbs">SMBs</span>
+            <span class="pill" data-i18n="pill_teams">Teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div style="margin-bottom:10px">
+        <div class="kicker" data-i18n="gal_kicker">Gallery</div>
+        <h2 class="section-title" data-i18n="gal_title">A quick look at our style</h2>
+      </div>
+    </div>
+    <div class="carousel" aria-label="Image carousel">
+      <button class="cprev" aria-label="Previous slide">‹</button>
+      <div class="track" id="carousel-track">
+        <div class="slide"><figure><img src="img1.jpg" alt="Team collaborating around a table with laptops during a business meeting" loading="lazy" draggable="false"></figure></div>
+        <div class="slide"><figure><img src="img2.png" alt="Laptop screen displaying charts and graphs on an analytics dashboard" loading="lazy" draggable="false"></figure></div>
+        <div class="slide"><figure><img src="img3.jpg" alt="Customer support agent with headset working at a desktop in a call center" loading="lazy" draggable="false"></figure></div>
+        <div class="slide"><figure><img src="img4.png" alt="Two business professionals shaking hands, symbolizing partnership" loading="lazy" draggable="false"></figure></div>
+      </div>
+      <button class="cnext" aria-label="Next slide">›</button>
+      <div class="dots" id="carousel-dots" aria-label="Slide dots"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div style="margin-bottom:18px">
+        <div class="kicker" data-i18n="contact_kicker">Get in touch</div>
+        <h2 class="section-title" data-i18n="contact_title">Let’s start a conversation</h2>
+        <p class="muted" data-i18n="contact_lead">Tell us a bit about yourself. We’ll reply promptly.</p>
+      </div>
+      <form action="https://formsubmit.co/valumato.contact@gmail.com" method="POST" accept-charset="utf-8">
+        <input type="hidden" name="_subject" value="New inquiry — Valumato Company" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="form-row">
+          <div>
+            <label for="name" data-i18n="form_name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" required data-i18n-ph="ph_name"/>
+          </div>
+          <div>
+            <label for="email" data-i18n="form_email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required data-i18n-ph="ph_email"/>
+          </div>
+        </div>
+        <label for="message" data-i18n="form_msg">Message</label>
+        <textarea id="message" name="message" placeholder="How can we help?" required data-i18n-ph="ph_msg"></textarea>
+        <div class="form-actions">
+          <button class="cta" type="submit" data-i18n="form_send">Send message</button>
+          <span class="muted" data-i18n="form_sla">We’ll get back within one business day.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand" style="margin-bottom:10px">
+          <img src="valumato-logo.png" alt="Valumato logo" />
+          <div class="name">Valumato Company</div>
+        </div>
+        <small>© <span id="year"></span> Valumato Company. <span data-i18n="foot_rights">All rights reserved.</span></small>
+      </div>
+      <div>
+        <strong data-i18n="foot_contact">Contact</strong>
+        <p class="muted">Valumato.contact@gmail.com</p>
+        <h3 data-i18n="foot_office">Office</h3>
+        <p class="muted">2721 Ocean Blvd, apt 303<br/>Hollywood Florida  ZIP: 33019</p>
+        <a class="cta" href="#contact" data-i18n="foot_book">Book a free call</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple carousel logic (unchanged)
+    (function(){
+      const track = document.getElementById('carousel-track');
+      const dots = document.getElementById('carousel-dots');
+      if(!track || !dots) return;
+      const slides = Array.from(track.children);
+      let index = 0;
+      slides.forEach((_, i)=>{
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', 'Go to slide ' + (i+1));
+        b.addEventListener('click', ()=>go(i));
+        dots.appendChild(b);
+      });
+      function update(){
+        track.style.transform = 'translateX(' + (-index*100) + '%)';
+        Array.from(dots.children).forEach((d,i)=>d.classList.toggle('active', i===index));
+      }
+      function go(i){
+        index = (i+slides.length)%slides.length;
+        update();
+      }
+      update();
+      document.querySelector('.carousel .cprev').addEventListener('click', ()=>go(index-1));
+      document.querySelector('.carousel .cnext').addEventListener('click', ()=>go(index+1));
+      let startX = null;
+      track.addEventListener('pointerdown', e=>{ startX = e.clientX; });
+      track.addEventListener('pointerup', e=>{
+        if(startX===null) return;
+        const dx = e.clientX - startX;
+        if(Math.abs(dx) > 40){ go(index + (dx<0 ? 1 : -1)); }
+        startX = null;
+      });
+    })();
+
+    // i18n
+    const T = {
+      en: {
+        nav_overview:"Overview",
+        nav_services:"Services",
+        nav_approach:"Approach",
+        nav_clients:"Clients",
+        nav_gallery:"Gallery",
+        nav_contact:"Contact us",
+        hero_eyebrow:"For people & organizations",
+        hero_title:"Services that move work and lives forward",
+        hero_lead:"Valumato Company partners with individuals and teams to solve practical needs with clarity and care. We keep things simple, reliable and measurable so you can focus on what matters. Expect clear communication, fast feedback, and results you can act on the same week.",
+        hero_diff_q:"What makes Valumato Company different?",
+        hero_diff_a:"We focus on essentials — small pilots, crisp check-ins, and artifacts that last: short docs people read, workflows people follow, and outcomes you can measure.",
+        cta_start:"Start a conversation",
+        cta_examples:"See examples",
+        hero_highlights:"Highlights",
+        hero_h1:"Flexible engagement — from one‑off requests to ongoing support.",
+        hero_h2:"Confidential, respectful and human‑centered at every step.",
+        hero_h3:"Clear communication and outcomes you can act on.",
+        hero_h4:"Designed for both private clients and companies.",
+        svc_kicker:"Services",
+        svc_title:"Practical help you can use right away",
+        svc_intro:"We focus on general commercial support: selling, sourcing and connecting partners so your operation keeps moving.",
+        svc_sales_t:"Sales",
+        svc_sales_d:"Lead generation, outreach and follow‑ups to grow your pipeline and close deals.",
+        svc_clients_t:"Client sourcing",
+        svc_clients_d:"Identify and qualify potential buyers, schedule intro calls, and maintain a simple CRM log.",
+        svc_suppliers_t:"Supplier sourcing",
+        svc_suppliers_d:"Find and compare providers, request quotes, and coordinate samples or pilots.",
+        svc_research_t:"Market research",
+        svc_research_d:"Lightweight research to size demand, map competitors and surface quick wins.",
+        svc_ops_t:"Operations support",
+        svc_ops_d:"Simple docs, checklists and workflows to keep your team aligned and on time.",
+        svc_cs_t:"Customer service",
+        svc_cs_d:"Email and chat triage with clear SLAs and friendly, professional communication.",
+        app_kicker:"Approach",
+        app_title:"Structured, discreet, dependable",
+        app_intro:"Our way of working is straightforward and outcome‑oriented. No jargon, no long checklists — just what you need, when you need it.",
+        app_c_t:"Clarity",
+        app_c_d:"We define goals and constraints together, then align expectations upfront.",
+        app_c_q:"How this helps",
+        app_c_a:"Shared success metrics and decision criteria reduce back‑and‑forth and keep momentum.",
+        app_e_t:"Execution",
+        app_e_d:"We deliver with care and attention to detail, keeping you informed as we go.",
+        app_e_q:"How we work",
+        app_e_a:"Short feedback loops, weekly updates, and direct access to the person doing the work.",
+        app_s_t:"Support",
+        app_s_d:"We remain available for questions, fine‑tuning and follow‑ups as needed.",
+        app_s_q:"What to expect",
+        app_s_a:"After delivery, we stick around for tweaks and learnings so improvements stick.",
+        clients_title:"Who we work with",
+        clients_body:"Private clients, small businesses and teams seeking a reliable partner. We adapt to your context and scale with your needs.",
+        pill_individuals:"Individuals", pill_startups:"Startups", pill_smbs:"SMBs", pill_teams:"Teams",
+        gal_kicker:"Gallery", gal_title:"A quick look at our style",
+        contact_kicker:"Get in touch", contact_title:"Let’s start a conversation", contact_lead:"Tell us a bit about yourself. We’ll reply promptly.",
+        form_name:"Name", form_email:"Email", form_msg:"Message", form_send:"Send message", form_sla:"We’ll get back within one business day.",
+        ph_name:"Your full name", ph_email:"you@example.com", ph_msg:"How can we help?",
+        foot_rights:"All rights reserved.", foot_contact:"Contact", foot_office:"Office", foot_book:"Book a free call",
+      },
+      es: {
+        nav_overview:"Inicio",
+        nav_services:"Servicios",
+        nav_approach:"Metodología",
+        nav_clients:"Clientes",
+        nav_gallery:"Galería",
+        nav_contact:"Contacto",
+        hero_eyebrow:"Para personas y organizaciones",
+        hero_title:"Servicios que impulsan el trabajo y la vida",
+        hero_lead:"Valumato Company acompaña a personas y equipos para resolver necesidades prácticas con claridad y cuidado. Mantenemos todo simple, confiable y medible para que te enfoques en lo importante. Esperá comunicación clara, feedback rápido y resultados accionables en la misma semana.",
+        hero_diff_q:"¿Qué hace diferente a Valumato Company?",
+        hero_diff_a:"Nos enfocamos en lo esencial: pilotos pequeños, seguimientos precisos y entregables que perduran: docs breves que se leen, flujos que se siguen y resultados que se miden.",
+        cta_start:"Iniciar una conversación",
+        cta_examples:"Ver ejemplos",
+        hero_highlights:"Destacados",
+        hero_h1:"Colaboración flexible: desde pedidos puntuales hasta soporte continuo.",
+        hero_h2:"Confidencial, respetuoso y centrado en las personas en cada paso.",
+        hero_h3:"Comunicación clara y resultados accionables.",
+        hero_h4:"Pensado para clientes particulares y empresas.",
+        svc_kicker:"Servicios",
+        svc_title:"Ayuda práctica para usar ya",
+        svc_intro:"Nos enfocamos en soporte comercial general: ventas, búsqueda y conexión de clientes y proveedores para que tu operación no se detenga.",
+        svc_sales_t:"Ventas",
+        svc_sales_d:"Generación de leads, contacto y seguimientos para crecer el pipeline y concretar acuerdos.",
+        svc_clients_t:"Búsqueda de clientes",
+        svc_clients_d:"Identificamos y calificamos compradores potenciales, agendamos llamadas y mantenemos un CRM simple.",
+        svc_suppliers_t:"Búsqueda de proveedores",
+        svc_suppliers_d:"Encontramos y comparamos proveedores, pedimos cotizaciones y coordinamos muestras o pilotos.",
+        svc_research_t:"Investigación de mercado",
+        svc_research_d:"Research liviano para dimensionar demanda, mapear competidores y detectar quick wins.",
+        svc_ops_t:"Soporte operativo",
+        svc_ops_d:"Docs simples, checklists y flujos para alinear al equipo y cumplir tiempos.",
+        svc_cs_t:"Atención al cliente",
+        svc_cs_d:"Triage de emails y chats con SLAs claros y comunicación profesional y amable.",
+        app_kicker:"Metodología",
+        app_title:"Estructurada, discreta y confiable",
+        app_intro:"Trabajamos de forma simple y orientada a resultados. Sin jerga ni listas eternas: solo lo que necesitás, cuando lo necesitás.",
+        app_c_t:"Claridad",
+        app_c_d:"Definimos metas y restricciones en conjunto y alineamos expectativas desde el inicio.",
+        app_c_q:"Cómo ayuda",
+        app_c_a:"Métricas de éxito y criterios de decisión compartidos reducen idas y vueltas y mantienen el ritmo.",
+        app_e_t:"Ejecución",
+        app_e_d:"Entregamos con cuidado y atención al detalle, manteniéndote al tanto del avance.",
+        app_e_q:"Cómo trabajamos",
+        app_e_a:"Ciclos cortos de feedback, updates semanales y acceso directo a quien hace el trabajo.",
+        app_s_t:"Acompañamiento",
+        app_s_d:"Quedamos disponibles para preguntas, ajustes y seguimientos cuando haga falta.",
+        app_s_q:"Qué esperar",
+        app_s_a:"Después de la entrega, acompañamos para que las mejoras se sostengan.",
+        clients_title:"Con quién trabajamos",
+        clients_body:"Clientes particulares, pymes y equipos que buscan un socio confiable. Nos adaptamos a tu contexto y escalamos con tu necesidad.",
+        pill_individuals:"Personas", pill_startups:"Startups", pill_smbs:"Pymes", pill_teams:"Equipos",
+        gal_kicker:"Galería", gal_title:"Un vistazo rápido a nuestro estilo",
+        contact_kicker:"Contacto", contact_title:"Empecemos a hablar", contact_lead:"Contanos un poco de vos. Te respondemos a la brevedad.",
+        form_name:"Nombre", form_email:"Email", form_msg:"Mensaje", form_send:"Enviar mensaje", form_sla:"Respondemos dentro de un día hábil.",
+        ph_name:"Tu nombre completo", ph_email:"tu@ejemplo.com", ph_msg:"¿Cómo podemos ayudarte?",
+        foot_rights:"Todos los derechos reservados.", foot_contact:"Contacto", foot_office:"Oficina", foot_book:"Reservar una llamada",
+      }
+    };
+
+    function setLang(lang){
+      const dict = T[lang] || T.en;
+      // normal text
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(dict[key]) el.innerText = dict[key];
+      });
+      // placeholders
+      document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+        const key = el.getAttribute('data-i18n-ph');
+        if(dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+      document.documentElement.lang = lang;
+      localStorage.setItem('lang', lang);
+    }
+
+    const select = document.getElementById('lang');
+    const stored = localStorage.getItem('lang') || (navigator.language||'en').slice(0,2);
+    select.value = stored.startsWith('es') ? 'es' : 'en';
+    setLang(select.value);
+    select.addEventListener('change', (e)=> setLang(e.target.value));
+  </script>
+</body>
+</html>
